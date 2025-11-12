@@ -20,3 +20,4 @@ kubectl rollout restart deployment react-app
 4. Check component status: kubectl get cs
 5. check overall cluster info: kubectl cluster-info
 6. Checkou apps (pods): kubectl get pods
+# Test: `curl -s http://<service-ip:port>`
