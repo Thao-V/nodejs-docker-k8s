@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kube-nodejs-app
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: my-nodejs-app
+  template:
+    metadata:
+      labels:
+        app: my-nodejs-app
+    spec:
+      containers:
+        - name: web
+          image: nodejs-app:v1
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 5005

@@ -1,0 +1,11 @@
+version: "3.9"
+
+services:
+  react-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: nodejs-app
+    ports:
+      - "6006:5005"      # host:container
+    restart: unless-stopped
