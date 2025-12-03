@@ -2,14 +2,14 @@
 1. npm i
 2. npm run dev
 # Run with docker
-1. Build image: docker build -t mynodejs-app .
-2. Run: Docker run -p 6006:5005
-# Run with docker-compose: `docker compose up`
+1. Build image: docker build -t my-node-app:latest .
+2. Run: docker run -p 6006:5005 my-node-app 
+# Run with docker-compose: `docker compose up --build`
 # Run with minikube
 1. Run from scratch: ./run-k8s.sh
 2. Update source code and deployment:
-docker build -t react-app:latest .
-kubectl rollout restart deployment react-app
+docker build -t my-node-app:latest .
+kubectl rollout restart deployment my-node-app
 3. Stop minikube: minikube stop
 4. Cleanup: minikube delete
 # Confirm connection in Minikube Docker: `docker info | grep "Name:"`

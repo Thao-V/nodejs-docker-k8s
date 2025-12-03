@@ -1,19 +1,9 @@
-# Use the latest LTS version of Node on Alpine Linux
-FROM node:lts-alpine
 
-# Set working directory
+FROM node:lts
 WORKDIR /app
-
-# Copy package.json and package-lock.json first (for better build caching)
 COPY package*.json ./
-
-# Install dependencies
 RUN npm install
-
-# Copy the rest of the app
 COPY . .
-
-# Build the TypeScript code
 RUN npm run build
 
 # Expose app port
